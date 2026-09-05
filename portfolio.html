@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priyanshu Sahu — Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+    
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #faf9f6;
+      color: #334155;
+      overflow-x: hidden;
+    }
+
+    .font-serif-custom {
+      font-family: 'Instrument Serif', serif;
+    }
+
+    .pastel-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 30px -15px rgba(148, 163, 184, 0.25);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .pastel-card:hover {
+      border-color: #cbd5e1;
+      transform: translateY(-4px);
+      box-shadow: 0 20px 35px -10px rgba(148, 163, 184, 0.35);
+    }
+
+    .inline-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      height: 2.2rem;
+      padding: 0 0.8rem;
+      margin: 0 0.2rem;
+      border-radius: 9999px;
+      border: 1px solid #e2e8f0;
+      background: #f1f5f9;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .inline-badge:hover {
+      transform: scale(1.08) rotate(-2deg);
+      border-color: #cbd5e1;
+    }
+
+    .btn-pastel {
+      background: #f43f5e;
+      color: #ffffff;
+      box-shadow: 0 8px 20px -4px rgba(244, 63, 94, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .btn-pastel:hover {
+      background: #e11d48;
+      box-shadow: 0 12px 25px -4px rgba(244, 63, 94, 0.4);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-rose-200 selection:text-slate-900">
+
+  <!-- Header / Navigation -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-white/70 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+      
+      <!-- Top Left Location Pill -->
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700">
+        <img src="cityscape.png" alt="Priyanshu Sahu" class="w-5 h-5 rounded-full object-cover border border-slate-300" />
+        <span>Noida, India <span class="text-slate-400 text-[10px] uppercase ml-0.5">IN</span></span>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center space-x-8 text-xs tracking-wider uppercase font-medium text-slate-600">
+        <a href="#about" class="hover:text-rose-500 transition-colors">About</a>
+        <a href="#skills" class="hover:text-rose-500 transition-colors">Stack</a>
+        <a href="#experience" class="hover:text-rose-500 transition-colors">Experience</a>
+        <a href="#projects" class="hover:text-rose-500 transition-colors">Projects</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-3">
+        <a href="https://www.linkedin.com/in/priyanshu-s-522916250/" target="_blank" rel="noopener opacity-80 hover:opacity-100" class="hidden sm:inline-flex px-4 py-2 text-xs font-medium text-slate-700 border border-slate-200 rounded-full hover:bg-slate-100 transition-colors">
+          LinkedIn
+        </a>
+        <a href="mailto:privanshusahu23122005@gmail.com" class="px-5 py-2 text-xs font-semibold text-slate-800 bg-slate-100 border border-slate-200 rounded-full hover:bg-slate-200 transition-colors">
+          Contact
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="min-h-screen pt-36 pb-20 flex flex-col justify-center items-center text-center max-w-5xl mx-auto px-6 relative">
+    
+    <div class="hero-anim space-y-6">
+      
+      <!-- Main Typography Hero Statement -->
+      <h1 class="text-4xl sm:text-6xl md:text-7xl font-normal text-slate-900 tracking-tight leading-[1.15] max-w-4xl">
+        Hello, I’m 
+        <span class="inline-flex items-center align-middle mx-1">
+          <img src="Priyanshu.png" alt="Priyanshu Sahu" class="w-12 h-12 md:w-16 md:h-16 rounded-full object-cover border-2 border-rose-300 shadow-md" />
+        </span>
+        Priyanshu. I engineer 
+        <span class="font-serif-custom italic text-rose-500 text-5xl sm:text-7xl md:text-8xl font-normal">intelligent models</span>
+        <span class="inline-badge">
+          <i class="fas fa-brain text-rose-400 text-sm"></i>
+        </span> 
+        & high performance 
+        <span class="font-serif-custom italic text-slate-700 text-5xl sm:text-7xl md:text-8xl font-normal">web engines</span>
+        <span class="inline-badge">
+          <i class="fas fa-code text-indigo-400 text-sm"></i>
+        </span>.
+      </h1>
+
+      <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto font-light leading-relaxed pt-2">
+        Computer Science student specializing in Machine Learning pipelines, Computer Vision architectures, and robust backend microservices.
+      </p>
+
+      <!-- Primary CTA Button -->
+      <div class="pt-6">
+        <a href="mailto:privanshusahu23122005@gmail.com" class="btn-pastel inline-flex items-center gap-2 px-8 py-4 rounded-full font-medium text-sm tracking-wide">
+          <span>Let's Build Together</span>
+          <i class="fas fa-arrow-right text-xs"></i>
+        </a>
+      </div>
+
+      <!-- Associated Logos -->
+      <div class="pt-16 border-t border-slate-200 max-w-3xl mx-auto">
+        <p class="text-xs uppercase tracking-widest text-slate-400 mb-6 font-medium">Worked & Trained With</p>
+        <div class="flex flex-wrap items-center justify-center gap-8 md:gap-12 text-slate-500 text-sm font-semibold">
+          <span class="hover:text-slate-900 transition-colors">Thiranex</span>
+          <span class="hover:text-slate-900 transition-colors">DTU Summer School</span>
+          <span class="hover:text-slate-900 transition-colors">CrowdGen</span>
+          <span class="hover:text-slate-900 transition-colors">ABES EC</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Featured Work Section -->
+  <section id="projects" class="py-24 border-t border-slate-200 max-w-6xl mx-auto px-6">
+    <div class="flex items-end justify-between mb-16">
+      <div>
+        <span class="text-xs font-mono uppercase text-rose-500 tracking-widest">Portfolio</span>
+        <h2 class="text-4xl md:text-5xl font-serif-custom text-slate-900 font-normal mt-1">Featured Projects</h2>
+      </div>
+      <a href="https://github.com/123-privanshu-123" target="_blank" rel="noopener opacity-80 hover:opacity-100" class="hidden sm:inline-flex items-center gap-2 text-xs font-medium text-slate-500 hover:text-slate-900 transition-colors">
+        <span>View all on GitHub</span>
+        <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
+      </a>
+    </div>
+
+    <!-- AI Quiz App Feature Card (Minimal Text-Based) -->
+    <div class="pastel-card p-8 sm:p-10 rounded-3xl mb-12 border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="max-w-2xl">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="text-xs font-mono text-rose-500 font-semibold">Featured Web Application</span>
+          <span class="text-slate-300">•</span>
+          <span class="text-xs font-mono text-slate-400">Sep 2025</span>
+        </div>
+        <h3 class="text-2xl font-normal text-slate-900 mb-3">AI Enhanced Quiz Application</h3>
+        <p class="text-sm text-slate-600 leading-relaxed font-light mb-6">
+          Built a FastAPI backend integrating Google Gemini API to auto-generate dynamic quiz questions and performance reports with automated analytics.
+        </p>
+        <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-500">
+          <span class="bg-slate-100 px-3 py-1 rounded-full border border-slate-200">Live Web App</span>
+          <span class="bg-slate-100 px-3 py-1 rounded-full border border-slate-200">Google Gemini API</span>
+          <span class="bg-slate-100 px-3 py-1 rounded-full border border-slate-200">FastAPI</span>
+        </div>
+      </div>
+      <div>
+        <a href="https://quizappauthento.netlify.app/" target="_blank" rel="noopener opacity-80 hover:opacity-100" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white bg-rose-500 px-6 py-3 rounded-full hover:bg-rose-600 transition-colors whitespace-nowrap shadow-sm">
+          <span>Launch App</span>
+          <i class="fas fa-external-link-alt text-xs"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Secondary Projects Grid -->
+    <div class="grid md:grid-cols-3 gap-6">
+      
+      <!-- AI Summer School Card -->
+      <div class="pastel-card p-8 rounded-3xl flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-xs font-mono text-slate-400">July 2026</span>
+            <i class="fas fa-certificate text-rose-400"></i>
+          </div>
+          <h3 class="text-lg font-normal text-slate-900 mb-2">AI Summer School Projects</h3>
+          <p class="text-xs text-slate-600 leading-relaxed font-light mb-6">
+            Engineered 12+ AI and Computer Vision projects using PyTorch, YOLOv8, and OpenCV across 20+ datasets during DTU's Summer School (Ranked Top 5%).
+          </p>
+        </div>
+        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+          <span class="text-[10px] font-mono text-slate-400">PyTorch • OpenCV</span>
+          <a href="https://github.com/123priyanshu123/AI-Summer-School-Projects" target="_blank" class="text-xs font-semibold text-rose-500 hover:underline">Repository →</a>
+        </div>
+      </div>
+
+      <!-- AI Interview Bot -->
+      <div class="pastel-card p-8 rounded-3xl flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-xs font-mono text-slate-400">Sep 2025</span>
+            <i class="fas fa-robot text-indigo-400"></i>
+          </div>
+          <h3 class="text-lg font-normal text-slate-900 mb-2">AI Interview Bot</h3>
+          <p class="text-xs text-slate-600 leading-relaxed font-light mb-6">
+            Designed 5+ FastAPI REST endpoints integrated with OpenAI API serving real-time interview feedback in under 1.5s.
+          </p>
+        </div>
+        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+          <span class="text-[10px] font-mono text-slate-400">FastAPI • OpenAI</span>
+          <i class="fas fa-chevron-right text-xs text-slate-300"></i>
+        </div>
+      </div>
+
+      <!-- 2D Game Engine -->
+      <div class="pastel-card p-8 rounded-3xl flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-xs font-mono text-slate-400">Mar 2024</span>
+            <i class="fas fa-gamepad text-emerald-400"></i>
+          </div>
+          <h3 class="text-lg font-normal text-slate-900 mb-2">2D Game Engine</h3>
+          <p class="text-xs text-slate-600 leading-relaxed font-light mb-6">
+            Custom Pygame engine featuring sprite physics, collision mechanics, and event loops.
+          </p>
+        </div>
+        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+          <span class="text-[10px] font-mono text-slate-400">Python • Pygame</span>
+          <i class="fas fa-chevron-right text-xs text-slate-300"></i>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Technical Capabilities Section -->
+  <section id="skills" class="py-24 border-t border-slate-200 max-w-6xl mx-auto px-6">
+    <div class="mb-16">
+      <span class="text-xs font-mono uppercase text-rose-500 tracking-widest">Capabilities</span>
+      <h2 class="text-4xl md:text-5xl font-serif-custom text-slate-900 font-normal mt-1">Technical Stack</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
+      <div class="space-y-3">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-900 mb-4">AI & Vision</h3>
+        <p class="text-xs font-mono text-slate-600">PyTorch • TensorFlow • OpenCV</p>
+        <p class="text-xs font-mono text-slate-600">YOLOv8 • Transfer Learning</p>
+        <p class="text-xs font-mono text-slate-600">LLM Evaluation • RAG • Agentic AI</p>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-900 mb-4">Languages & Backend</h3>
+        <p class="text-xs font-mono text-slate-600">Python • C++ • C • Java • SQL</p>
+        <p class="text-xs font-mono text-slate-600">FastAPI • Flask • REST APIs</p>
+        <p class="text-xs font-mono text-slate-600">Pandas • NumPy • Scikit-learn</p>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-900 mb-4">Infrastructure</h3>
+        <p class="text-xs font-mono text-slate-600">Google Cloud Platform (GCP)</p>
+        <p class="text-xs font-mono text-slate-600">PostgreSQL • MySQL • SQLite</p>
+        <p class="text-xs font-mono text-slate-600">Git • Linux • Docker</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience & Education -->
+  <section id="experience" class="py-24 border-t border-slate-200 max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-12">
+      
+      <!-- Work Experience -->
+      <div>
+        <span class="text-xs font-mono uppercase text-rose-500 tracking-widest">Career</span>
+        <h2 class="text-3xl font-serif-custom text-slate-900 font-normal mt-1 mb-8">Work Experience</h2>
+        
+        <div class="space-y-8">
+          <div class="border-l border-slate-200 pl-6 relative">
+            <div class="w-2 h-2 rounded-full bg-rose-500 absolute -left-[4.5px] top-1.5"></div>
+            <div class="text-xs font-mono text-slate-400 mb-1">Jun 2026</div>
+            <h3 class="text-base font-normal text-slate-900">Web Developer & Technical Manager</h3>
+            <div class="text-xs text-rose-500 mb-2">Thiranex</div>
+            <p class="text-xs text-slate-600 font-light leading-relaxed">
+              Engineered and deployed GCP-hosted web portal optimizing load latency and frontend navigation.
+            </p>
+          </div>
+
+          <div class="border-l border-slate-200 pl-6 relative">
+            <div class="w-2 h-2 rounded-full bg-slate-300 absolute -left-[4.5px] top-1.5"></div>
+            <div class="text-xs font-mono text-slate-400 mb-1">Jan 2025 – Present</div>
+            <h3 class="text-base font-normal text-slate-900">Webpage Quality Evaluator</h3>
+            <div class="text-xs text-rose-500 mb-2">CrowdGen</div>
+            <p class="text-xs text-slate-600 font-light leading-relaxed">
+              Analyzed webpage relevancy, search result accuracy, and UI responsiveness.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div>
+        <span class="text-xs font-mono uppercase text-rose-500 tracking-widest">Background</span>
+        <h2 class="text-3xl font-serif-custom text-slate-900 font-normal mt-1 mb-8">Education</h2>
+
+        <div class="space-y-8">
+          <div class="border-l border-slate-200 pl-6 relative">
+            <div class="w-2 h-2 rounded-full bg-rose-500 absolute -left-[4.5px] top-1.5"></div>
+            <div class="text-xs font-mono text-slate-400 mb-1">2024 – 2028</div>
+            <h3 class="text-base font-normal text-slate-900">B.Tech in Computer Science & Engineering</h3>
+            <div class="text-xs text-rose-500 mb-2">ABES Engineering College • CGPA: 7.7</div>
+          </div>
+
+          <div class="border-l border-slate-200 pl-6 relative">
+            <div class="w-2 h-2 rounded-full bg-slate-300 absolute -left-[4.5px] top-1.5"></div>
+            <div class="text-xs font-mono text-slate-400 mb-1">Class 12th (CBSE)</div>
+            <h3 class="text-base font-normal text-slate-900">Vanasthali Public School</h3>
+            <div class="text-xs text-slate-600">Score: 89%</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer Contact CTA -->
+  <footer class="py-24 border-t border-slate-200 text-center max-w-4xl mx-auto px-6">
+    <span class="text-xs font-mono uppercase text-rose-500 tracking-widest">Get In Touch</span>
+    <h2 class="text-4xl sm:text-6xl font-serif-custom text-slate-900 font-normal mt-2 mb-6">Let's create something extraordinary together.</h2>
+    
+    <div class="pt-4">
+      <a href="mailto:privanshusahu23122005@gmail.com" class="btn-pastel inline-flex items-center gap-2 px-8 py-4 rounded-full font-medium text-sm tracking-wide">
+        <span>privanshusahu23122005@gmail.com</span>
+      </a>
+    </div>
+
+    <div class="mt-16 text-xs text-slate-400 font-mono">
+      contact us : +91 9871506835 <span class="mx-2">•</span> Priyanshu Sahu.
+    </div>
+  </footer>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from(".hero-anim", {
+      opacity: 0,
+      y: 40,
+      duration: 1,
+      ease: "power3.out",
+      delay: 0.2
+    });
+
+    gsap.utils.toArray('.pastel-card').forEach((card) => {
+      gsap.from(card, {
+        scrollTrigger: {
+          trigger: card,
+          start: "top 85%",
+        },
+        opacity: 0,
+        y: 30,
+        duration: 0.8,
+        ease: "power3.out"
+      });
+    });
+  </script>
+</body>
+</html>
