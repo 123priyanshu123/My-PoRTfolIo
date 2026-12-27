@@ -296,25 +296,6 @@ window.PORTFOLIO_DATA = {
       github: null,
       live: null,
     },
-    {
-      id: 'ds-lab-cpp',
-      code: 'ART.11',
-      kanji: '法',
-      title: 'Data Structures & Algorithms Lab (BCS351)',
-      shortTitle: 'DSA Lab (C++)',
-      status: 'OPEN SOURCE',
-      date: 'Sep 2025',
-      categories: ['systems'],
-      featured: false,
-      summary:
-        'Academic C++ implementation archive covering core data structures, algorithmic problem solving, memory handling, and complexity trade-offs.',
-      details: [
-        'Clean modular C++ implementations for arrays, linked lists, stacks, queues, trees, sorting, and searching labs.',
-      ],
-      stack: ['C++', 'Data Structures', 'Algorithms'],
-      github: 'https://github.com/123priyanshu123/DS_Lab_BCS351',
-      live: null,
-    },
   ],
 
   skills: [
