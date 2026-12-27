@@ -106,8 +106,9 @@ export function BrushPenAndSpine({
       s.angle += (targetTilt - s.angle) * (1 - Math.exp(-12 * dt));
 
       if (brushElRef.current) {
-        const ox = window.innerWidth <= 820 ? 7 : 10;
-        const oy = window.innerWidth <= 820 ? 69 : 100;
+        const isMobile = window.innerWidth <= 820;
+        const ox = 0;
+        const oy = isMobile ? 66 : 95;
         const scale = 1 + s.lift * 0.07;
         const liftY = -s.lift * 6;
         const opacity = 0.96 - s.lift * 0.14;
@@ -151,31 +152,23 @@ export function BrushPenAndSpine({
               key={ch.id}
               href={`#${ch.id}`}
               className={`spine-pip ${activeChapterId === ch.id ? 'is-active' : ''}`}
-              title={`${ch.num} ${ch.label}`}
+              title={ch.label}
               aria-label={`Jump to ${ch.label}`}
             >
               <span className="spine-pip-dot" />
-              <span className="spine-pip-tip">{ch.num} · {ch.label}</span>
+              <span className="spine-pip-tip">{ch.label}</span>
             </a>
           ))}
         </nav>
       </aside>
 
       <div className="spine-chapter-label" aria-hidden="true">
-        {activeChapter.num} · {activeChapter.label}
+        {activeChapter.label}
       </div>
 
-      {/* Live Floating Sumi-e Calligraphy Brush Pen */}
+      {/* Live Floating Brush Icon supplied by user */}
       <div ref={brushElRef} className="floating-brush" aria-hidden="true">
-        <svg viewBox="0 0 84 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M 74 6 L 27 77 L 19 71 L 66 1 Z" fill="#28282A" stroke="#0D0D0E" strokeWidth="1.5" />
-          <line x1="57" y1="15" x2="65" y2="21" stroke="#F4EDDE" strokeWidth="1.8" opacity="0.72" />
-          <line x1="40" y1="41" x2="48" y2="47" stroke="#F4EDDE" strokeWidth="1.8" opacity="0.56" />
-          <path d="M 32 70 L 23 82 L 15 76 L 24 64 Z" fill="#A54E46" stroke="#0D0D0E" strokeWidth="1.5" />
-          <path d="M 23 82 L 15 76 L 12 81 L 20 87 Z" fill="#F4EDDE" stroke="#0D0D0E" strokeWidth="1.3" />
-          <path d="M 12 81 C 9 86, 8 92, 10 100 C 15 95, 19 91, 20 87 Z" fill="#0D0D0E" />
-          <path d="M 13 84 C 11 89, 11 93, 11 96" stroke="#F4EDDE" strokeWidth="0.85" opacity="0.4" strokeLinecap="round" />
-        </svg>
+        <img src="./brush-icon.png" alt="" draggable="false" />
       </div>
     </>
   );

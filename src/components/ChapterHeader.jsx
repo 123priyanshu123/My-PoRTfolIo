@@ -9,10 +9,8 @@ import { PosterAsterisk } from './PosterAsterisk';
  */
 export function ChapterHeader({
   kanji,
-  index,
   kicker,
   title,
-  meta,
   dark = false,
   terracotta = false,
   stampBg,
@@ -117,10 +115,7 @@ export function ChapterHeader({
   return (
     <div ref={headRef} className="chapter-head">
       <div className="chapter-num-stamp" style={stampBg ? { background: stampBg } : undefined}>
-        <div>
-          <span className="kanji">{kanji}</span>
-          <span className="idx">{index}</span>
-        </div>
+        <span className="kanji">{kanji}</span>
       </div>
 
       <div className="chapter-title-block">
@@ -140,7 +135,6 @@ export function ChapterHeader({
 
       <div className="chapter-meta">
         <PosterAsterisk spin={terracotta} />
-        <span>{meta}</span>
       </div>
 
       <div

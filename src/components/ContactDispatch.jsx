@@ -33,10 +33,8 @@ export function ContactDispatch({ onCopy, onOpenResume, onTipUpdate }) {
       <div className="container">
         <ChapterHeader
           kanji="漆"
-          index="CH.07"
           kicker="FINAL SEAL · COLLABORATIONS & OPPORTUNITIES"
           title="SUMMON"
-          meta="MANUSCRIPT // END"
           terracotta
           stampBg="#28282A"
           onTipUpdate={onTipUpdate}

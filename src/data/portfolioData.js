@@ -21,14 +21,14 @@ export const PORTFOLIO_DATA = {
     jpTitle: '墨の伝記',
     krSubtitle: '데이터 사이언티스트 · AI 엔지니어',
     role: 'Data Scientist & AI Systems Engineer',
-    classTitle: 'CLASS // DATA SCIENTIST · EDGE AI · COMPUTER VISION',
+    classTitle: 'DATA SCIENTIST · EDGE AI · COMPUTER VISION',
     location: 'Noida, Uttar Pradesh, India',
     shortLocation: 'NOIDA · IN',
     phone: '+91-9871506835',
     email: 'priyanshusahu23122005@gmail.com',
     linkedin: 'https://www.linkedin.com/in/priyanshusahu-datascientist/',
     github: 'https://github.com/123priyanshu123',
-    avatar: './Priyanshu.png',
+    avatar: './pfp.jpg',
     tagline:
       'Computer Science undergraduate at ABES Engineering College crafting real-time biometric rPPG pipelines, autonomous industrial digital twins, multimodal AI agents, and rigorous cloud data systems.',
     stats: [

@@ -32,10 +32,8 @@ export function ArmorySection({ onSelectProject, onTipUpdate }) {
       <div className="container">
         <ChapterHeader
           kanji="参"
-          index="CH.03"
           kicker={`TECHNICAL ARCHIVE · ${PORTFOLIO_DATA.projects.length} PROJECTS & REPOSITORIES`}
           title="ARMORY"
-          meta="MANUSCRIPT // III"
           onTipUpdate={onTipUpdate}
         />
 
@@ -122,7 +120,6 @@ export function ArmorySection({ onSelectProject, onTipUpdate }) {
                       <div className="project-code-wrap">
                         <div className="project-kanji">{p.kanji}</div>
                         <div>
-                          <div className="project-code">{p.code}</div>
                           <div className="project-date">{p.date}</div>
                         </div>
                       </div>

@@ -47,7 +47,7 @@ export function ProjectModal({ project, onClose }) {
                 {project.kanji}
               </span>
               <span>
-                {project.code} // {project.status} · {project.date}
+                {project.status} · {project.date}
               </span>
             </div>
 

@@ -201,7 +201,7 @@ export default function App() {
           }}
         >
           <span className="hanko-mini">印</span>
-          <span>PRIYANSHU // NOIDA</span>
+          <span>PRIYANSHU · NOIDA</span>
         </a>
 
         {view === 'portfolio' && (
@@ -212,7 +212,7 @@ export default function App() {
                 href={`#${ch.id}`}
                 className={activeChapterId === ch.id ? 'is-active' : ''}
               >
-                {ch.num} {ch.label}
+                {ch.label}
               </a>
             ))}
           </nav>
@@ -284,9 +284,7 @@ export default function App() {
                 className={activeChapterId === ch.id ? 'is-active' : ''}
               >
                 <span className="mobile-drawer-kanji">{ch.kanji}</span>
-                <span>
-                  {ch.num} · {ch.label}
-                </span>
+                <span>{ch.label}</span>
               </a>
             ))}
             <button type="button" className="btn btn--ink" onClick={handleReplay} style={{ marginTop: 8 }}>
@@ -338,10 +336,8 @@ export default function App() {
                 <div className="container">
                   <ChapterHeader
                     kanji="壱"
-                    index="CH.01"
                     kicker="PROLOGUE · ORIGIN & PHILOSOPHY"
                     title="DOSSIER"
-                    meta="MANUSCRIPT // I"
                     onTipUpdate={handleChapterTip}
                   />
 
@@ -396,10 +392,8 @@ export default function App() {
                 <div className="container">
                   <ChapterHeader
                     kanji="弐"
-                    index="CH.02"
                     kicker="CAREER LOG · EXPERIENCE & TRAINING"
                     title="CHRONICLE"
-                    meta="MANUSCRIPT // II"
                     onTipUpdate={handleChapterTip}
                   />
 
@@ -476,10 +470,8 @@ export default function App() {
                 <div className="container">
                   <ChapterHeader
                     kanji="肆"
-                    index="CH.04"
                     kicker="MASTERED DISCIPLINES · TECHNICAL STACK"
                     title="ARSENAL"
-                    meta="MANUSCRIPT // IV"
                     dark
                     onTipUpdate={handleChapterTip}
                   />
@@ -496,7 +488,6 @@ export default function App() {
                       >
                         <div className="skill-scroll-head">
                           <div>
-                            <div className="skill-code">{g.code}</div>
                             <div className="skill-group-name">{g.group}</div>
                           </div>
                           <div className="skill-kanji">{g.kanji}</div>
@@ -523,10 +514,8 @@ export default function App() {
                 <div className="container">
                   <ChapterHeader
                     kanji="伍"
-                    index="CH.05"
                     kicker="COMMENDATIONS · ACHIEVEMENTS & CREDENTIALS"
                     title="HONORS"
-                    meta="MANUSCRIPT // V"
                     onTipUpdate={handleChapterTip}
                   />
 
@@ -576,10 +565,8 @@ export default function App() {
                 <div className="container">
                   <ChapterHeader
                     kanji="陸"
-                    index="CH.06"
                     kicker="OFFICIAL RECORD · PRINTABLE RESUME & CV"
                     title="RESUME"
-                    meta="MANUSCRIPT // VI"
                     onTipUpdate={handleChapterTip}
                   />
 

@@ -189,7 +189,6 @@ export function HeroIntro({
         <div className="hero-topbar">
           <div className="intro-eyebrow">
             <span className="kanji-tag">{profile.jpTitle}</span>
-            <span>// MAIN CHARACTER INTRO · PROLOGUE</span>
           </div>
           <div className="intro-status">
             <span className="intro-status-dot" />
@@ -292,7 +291,7 @@ export function HeroIntro({
           <span>NOIDA, UTTAR PRADESH</span>
           <a href={`mailto:${profile.email}`}>{profile.email}</a>
           <a href={`tel:${profile.phone}`}>{profile.phone}</a>
-          <span>SCROLL ↓ TO WRITE THE MANUSCRIPT</span>
+          <span>SCROLL ↓</span>
         </motion.div>
       </div>
 
@@ -314,13 +313,13 @@ export function HeroIntro({
             style={{ transformStyle: 'preserve-3d' }}
           >
             <img src={profile.avatar} alt="Priyanshu Sahu portrait" />
-            <div className="portrait-badge">NO.01 // PRIYANSHU SAHU</div>
+            <div className="portrait-badge">PRIYANSHU SAHU</div>
           </motion.div>
         </div>
 
         <div className="character-stats-card">
           <div className="character-stats-head">
-            <span>CHARACTER SHEET // VER.2026</span>
+            <span>CHARACTER SHEET</span>
             <span>B.TECH CSE &apos;28</span>
           </div>
 
