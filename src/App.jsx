@@ -99,6 +99,8 @@ export default function App() {
   useEffect(() => {
     if (view !== 'portfolio') return;
 
+    let decayTimer = null;
+
     function update() {
       const sy = window.scrollY;
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -108,7 +110,14 @@ export default function App() {
 
       scrollProgressRef.current = pct;
       scrollVelocityRef.current = vel;
-      setScrollPct(Math.round(pct * 100));
+      const roundedPct = Math.round(pct * 100);
+      setScrollPct((prev) => (prev === roundedPct ? prev : roundedPct));
+
+      // Gently return scroll velocity to zero when user pauses scrolling
+      clearTimeout(decayTimer);
+      decayTimer = setTimeout(() => {
+        scrollVelocityRef.current = 0;
+      }, 90);
 
       if (Math.abs(vel) > 3 && !introActiveRef.current) {
         playBrushWhisper(soundEnabled, Math.min(0.04, Math.abs(vel) * 0.00075));
@@ -123,13 +132,14 @@ export default function App() {
           if (r.top <= vh * 0.42) current = ch.id;
         }
       }
-      setActiveChapterId(current);
+      setActiveChapterId((prev) => (prev === current ? prev : current));
     }
 
     update();
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     return () => {
+      clearTimeout(decayTimer);
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
     };

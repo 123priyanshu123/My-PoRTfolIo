@@ -1,50 +1,47 @@
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from 'react';
 import { layoutSaigon } from '../utils/saigonGlyphs';
 
 /**
- * Renders any display title in the exact SAIGON vector typeface from the user's reference.
- * Pass `progress` (0..1) to scrub every stroke sequentially in pure black sumi-e ink.
- * Optionally calls `onTipMove({ x, y } | null)` with the live viewport position of the active stroke tip.
+ * Renders any display title in the exact SAIGON vector typeface.
+ * Supports both declarative `progress` (0..1) and zero-rerender imperative control
+ * via ref: `ref.current.setProgress(p)` returns the exact live stroke tip `{ x, y } | null`
+ * in the same frame so the bamboo brush stays locked pixel-for-pixel to the ink edge.
  */
-export function SaigonWord({
-  text,
-  progress = 1,
-  color = '#0D0D0E',
-  strokeWidth = 11,
-  tracking = 10,
-  ghost = true,
-  ghostColor = 'rgba(40, 40, 42, 0.09)',
-  filterId = 'ink-brush-filter',
-  className = '',
-  onTipMove,
-}) {
+export const SaigonWord = forwardRef(function SaigonWord(
+  {
+    text,
+    progress = 1,
+    color = '#0D0D0E',
+    strokeWidth = 11,
+    tracking = 10,
+    ghost = true,
+    ghostColor = 'rgba(40, 40, 42, 0.09)',
+    filterId = 'ink-brush-filter',
+    className = '',
+  },
+  ref
+) {
   const layout = useMemo(() => layoutSaigon(text, tracking), [text, tracking]);
   const pathRefs = useRef([]);
   const lengthsRef = useRef([]);
+  const totalLenRef = useRef(1);
+  const lastProgressRef = useRef(progress);
 
-  useEffect(() => {
-    lengthsRef.current = pathRefs.current.map((el) => {
-      if (!el) return 0;
-      try {
-        return el.getTotalLength();
-      } catch {
-        return 100;
-      }
-    });
-  }, [layout]);
+  const applyProgress = useCallback((rawP, computeTip = false) => {
+    const p = Math.max(0, Math.min(1, rawP));
+    lastProgressRef.current = p;
 
-  useEffect(() => {
-    const p = Math.max(0, Math.min(1, progress));
     const lengths = lengthsRef.current;
-    const totalLen = lengths.reduce((a, b) => a + b, 0) || 1;
+    const totalLen = totalLenRef.current || 1;
     const targetLen = p * totalLen;
     let cum = 0;
     let activeTip = null;
 
-    pathRefs.current.forEach((el, i) => {
-      if (!el) return;
+    for (let i = 0; i < pathRefs.current.length; i++) {
+      const el = pathRefs.current[i];
+      if (!el) continue;
       const len = lengths[i] || 100;
-      el.style.strokeDasharray = `${len} ${len}`;
+
       if (targetLen >= cum + len) {
         el.style.strokeDashoffset = '0';
       } else if (targetLen <= cum) {
@@ -52,7 +49,7 @@ export function SaigonWord({
       } else {
         const local = targetLen - cum;
         el.style.strokeDashoffset = `${len - local}`;
-        if (onTipMove) {
+        if (computeTip) {
           try {
             const pt = el.getPointAtLength(local);
             const ctm = el.getScreenCTM();
@@ -63,17 +60,50 @@ export function SaigonWord({
               };
             }
           } catch {
-            // ignore SVG matrix failures when detached
+            // ignore detached SVG matrices
           }
         }
       }
       cum += len;
-    });
-
-    if (onTipMove) {
-      onTipMove(activeTip);
     }
-  }, [progress, layout, onTipMove]);
+
+    return activeTip;
+  }, []);
+
+  useEffect(() => {
+    const lengths = [];
+    let total = 0;
+    pathRefs.current.forEach((el) => {
+      if (!el) {
+        lengths.push(0);
+        return;
+      }
+      let len = 100;
+      try {
+        len = el.getTotalLength();
+      } catch {
+        len = 100;
+      }
+      el.style.strokeDasharray = `${len} ${len}`;
+      lengths.push(len);
+      total += len;
+    });
+    lengthsRef.current = lengths;
+    totalLenRef.current = total || 1;
+    applyProgress(lastProgressRef.current, false);
+  }, [layout, applyProgress]);
+
+  useEffect(() => {
+    applyProgress(progress, false);
+  }, [progress, applyProgress]);
+
+  useImperativeHandle(
+    ref,
+    () => ({
+      setProgress: (p, computeTip = true) => applyProgress(p, computeTip),
+    }),
+    [applyProgress]
+  );
 
   return (
     <svg
@@ -115,4 +145,4 @@ export function SaigonWord({
       </g>
     </svg>
   );
-}
+});

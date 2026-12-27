@@ -1,12 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { SaigonWord } from './SaigonWord';
 import { PosterAsterisk } from './PosterAsterisk';
 
 /**
- * Scroll-scrubbed SAIGON chapter banner.
- * As the user scrolls the header through the viewport, every letter is literally
- * written stroke-by-stroke in black sumi-e ink while sending the active nib tip
- * coordinate to the floating bamboo brush pen.
+ * Scroll-scrubbed SAIGON chapter banner with zero React re-renders per frame.
+ * Continuously damps wheel/scroll progress in a single rAF loop so every letter
+ * flows effortlessly like wet black sumi-e ink across washi paper.
  */
 export function ChapterHeader({
   kanji,
@@ -20,41 +19,93 @@ export function ChapterHeader({
   onTipUpdate,
 }) {
   const headRef = useRef(null);
-  const [progress, setProgress] = useState(0);
+  const saigonRef = useRef(null);
+  const barRef = useRef(null);
+  const tipCallbackRef = useRef(onTipUpdate);
+
+  useEffect(() => {
+    tipCallbackRef.current = onTipUpdate;
+  }, [onTipUpdate]);
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
-      setProgress(1);
+      saigonRef.current?.setProgress(1, false);
+      if (barRef.current) barRef.current.style.transform = 'scaleX(1)';
       return;
     }
 
     let raf = null;
-    function update() {
-      raf = null;
-      if (!headRef.current) return;
+    let currentP = 0;
+    let targetP = 0;
+    let lastTime = performance.now();
+    let isRunning = false;
+
+    function computeTarget() {
+      if (!headRef.current) return 0;
       const rect = headRef.current.getBoundingClientRect();
       const vh = window.innerHeight;
       const startY = vh * 0.92;
-      const endY = vh * 0.36;
-      const next = Math.max(0, Math.min(1, (startY - rect.top) / (startY - endY)));
-      setProgress(next);
+      const endY = vh * 0.34;
+      return Math.max(0, Math.min(1, (startY - rect.top) / (startY - endY)));
     }
 
-    function onScroll() {
-      if (raf) return;
-      raf = requestAnimationFrame(update);
+    function step(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
+
+      targetP = computeTarget();
+      const k = 1 - Math.exp(-9.5 * dt);
+      currentP += (targetP - currentP) * k;
+
+      if (Math.abs(targetP - currentP) < 0.001) {
+        currentP = targetP;
+      }
+
+      const isWriting = currentP > 0.015 && currentP < 0.985;
+      const tip = saigonRef.current?.setProgress(currentP, isWriting) ?? null;
+
+      if (barRef.current) {
+        barRef.current.style.transform = `scaleX(${currentP.toFixed(4)})`;
+      }
+
+      if (tipCallbackRef.current) {
+        tipCallbackRef.current(title, isWriting ? tip : null);
+      }
+
+      if (Math.abs(targetP - currentP) >= 0.001) {
+        raf = requestAnimationFrame(step);
+      } else {
+        isRunning = false;
+        raf = null;
+      }
     }
 
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
+    function kick() {
+      if (!isRunning) {
+        isRunning = true;
+        lastTime = performance.now();
+        raf = requestAnimationFrame(step);
+      }
+    }
+
+    // Set initial resting value immediately without jumping
+    targetP = computeTarget();
+    currentP = targetP;
+    saigonRef.current?.setProgress(currentP, false);
+    if (barRef.current) {
+      barRef.current.style.transform = `scaleX(${currentP.toFixed(4)})`;
+    }
+
+    window.addEventListener('scroll', kick, { passive: true });
+    window.addEventListener('resize', kick);
     return () => {
       if (raf) cancelAnimationFrame(raf);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      if (tipCallbackRef.current) tipCallbackRef.current(title, null);
+      window.removeEventListener('scroll', kick);
+      window.removeEventListener('resize', kick);
     };
-  }, []);
+  }, [title]);
 
   const strokeColor = dark ? '#F4EDDE' : '#0D0D0E';
   const ghostColor = dark
@@ -76,17 +127,13 @@ export function ChapterHeader({
         <div className="chapter-kicker">{kicker}</div>
         <div className="chapter-saigon">
           <SaigonWord
+            ref={saigonRef}
             text={title}
-            progress={progress}
+            progress={0}
             color={strokeColor}
             ghostColor={ghostColor}
             filterId={dark ? 'ink-light-filter' : 'ink-brush-filter'}
             strokeWidth={terracotta ? 11.5 : 11}
-            onTipMove={(tip) => {
-              if (onTipUpdate) {
-                onTipUpdate(title, progress > 0.02 && progress < 0.99 ? tip : null);
-              }
-            }}
           />
         </div>
       </div>
@@ -97,9 +144,10 @@ export function ChapterHeader({
       </div>
 
       <div
+        ref={barRef}
         className="chapter-ink-progress"
         style={{
-          transform: `scaleX(${progress})`,
+          transform: 'scaleX(0)',
           background: dark ? '#A54E46' : '#0D0D0E',
         }}
       />

@@ -3,7 +3,8 @@ import { CHAPTERS } from '../data/portfolioData';
 
 /**
  * Persistent left-edge manuscript ink spine with clickable chapter stamp pips
- * and the live floating bamboo sumi-e calligraphy brush pen following the active ink tip.
+ * and a silky-smooth, frame-rate-independent bamboo sumi-e calligraphy brush pen.
+ * Uses dt-normalized exponential smoothing + velocity tilt + natural pen lift/press.
  */
 export function BrushPenAndSpine({
   scrollProgress,
@@ -16,27 +17,48 @@ export function BrushPenAndSpine({
   const spineSvgRef = useRef(null);
   const brushElRef = useRef(null);
   const lenRef = useRef(0);
-  const stateRef = useRef({ x: 28, y: 120, angle: -10 });
+  const stateRef = useRef({
+    x: 28,
+    y: 120,
+    vx: 0,
+    vy: 0,
+    angle: -10,
+    lift: 0, // 0 = pressed on paper, 1 = slightly lifted while gliding between targets
+    smoothPct: 0,
+  });
 
   useEffect(() => {
     if (spinePathRef.current) {
       const len = spinePathRef.current.getTotalLength();
       lenRef.current = len;
       spinePathRef.current.style.strokeDasharray = `${len} ${len}`;
-      spinePathRef.current.style.strokeDashoffset = `${len * (1 - (scrollProgress.current || 0))}`;
+      const initPct = scrollProgress.current || 0;
+      stateRef.current.smoothPct = initPct;
+      spinePathRef.current.style.strokeDashoffset = `${len * (1 - initPct)}`;
     }
-  }, []);
+  }, [scrollProgress]);
 
   useEffect(() => {
     let raf = null;
-    function tick() {
-      const pct = Math.max(0, Math.min(1, scrollProgress.current));
-      let spineTip = { x: window.innerWidth <= 820 ? 18 : 28, y: 120 };
+    let lastTime = performance.now();
 
+    function tick(now) {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
+
+      const s = stateRef.current;
+
+      // Fluidly damp the vertical ink spine progress so wheel ticks glide continuously
+      const rawPct = Math.max(0, Math.min(1, scrollProgress.current || 0));
+      const spineFollow = 1 - Math.exp(-11 * dt);
+      s.smoothPct += (rawPct - s.smoothPct) * spineFollow;
+      if (Math.abs(rawPct - s.smoothPct) < 0.0002) s.smoothPct = rawPct;
+
+      let spineTip = { x: window.innerWidth <= 820 ? 18 : 28, y: 120 };
       if (spinePathRef.current && spineSvgRef.current && lenRef.current > 0) {
-        spinePathRef.current.style.strokeDashoffset = `${lenRef.current * (1 - pct)}`;
+        spinePathRef.current.style.strokeDashoffset = `${lenRef.current * (1 - s.smoothPct)}`;
         try {
-          const pt = spinePathRef.current.getPointAtLength(pct * lenRef.current);
+          const pt = spinePathRef.current.getPointAtLength(s.smoothPct * lenRef.current);
           const rect = spineSvgRef.current.getBoundingClientRect();
           spineTip = {
             x: rect.left + (pt.x / 56) * rect.width,
@@ -48,24 +70,49 @@ export function BrushPenAndSpine({
       }
 
       const customTip = brushTipRef.current;
-      const target = customTip || spineTip;
-      const vel = scrollVelocity.current || 0;
       const isIntro = introActiveRef.current;
-      const targetTilt = isIntro
-        ? -6 + Math.sin(performance.now() * 0.018) * 3.5
-        : Math.max(-22, Math.min(22, vel * 0.38)) - (customTip ? 4 : 10);
+      const target = customTip || spineTip;
 
-      const s = stateRef.current;
-      const lerp = isIntro ? 0.52 : 0.34;
-      s.x += (target.x - s.x) * lerp;
-      s.y += (target.y - s.y) * lerp;
-      s.angle += (targetTilt - s.angle) * 0.25;
+      // Critically-damped style pursuit — crisp during active writing, silky when gliding
+      const stiffness = isIntro ? 24 : customTip ? 20 : 12;
+      const k = 1 - Math.exp(-stiffness * dt);
+      const dx = target.x - s.x;
+      const dy = target.y - s.y;
+      const dist = Math.hypot(dx, dy);
+
+      const prevX = s.x;
+      const prevY = s.y;
+      s.x += dx * k;
+      s.y += dy * k;
+
+      // Instantaneous smoothed velocity for natural wrist tilt
+      const instVx = (s.x - prevX) / dt;
+      const instVy = (s.y - prevY) / dt;
+      const velBlend = 1 - Math.exp(-14 * dt);
+      s.vx += (instVx - s.vx) * velBlend;
+      s.vy += (instVy - s.vy) * velBlend;
+
+      // Subtle pen lift when traveling long distances between strokes or switching back to spine
+      const targetLift = Math.min(1, Math.max(0, (dist - 24) / 140));
+      s.lift += (targetLift - s.lift) * (1 - Math.exp(-10 * dt));
+
+      const scrollVel = scrollVelocity.current || 0;
+      const wristFlow = Math.max(-16, Math.min(16, s.vx * 0.014));
+      const targetTilt = isIntro
+        ? -6 + wristFlow * 0.65 + Math.sin(now * 0.008) * 1.6
+        : customTip
+          ? -5 + wristFlow * 0.75
+          : -10 + Math.max(-16, Math.min(16, scrollVel * 0.28)) + wristFlow * 0.2;
+      s.angle += (targetTilt - s.angle) * (1 - Math.exp(-12 * dt));
 
       if (brushElRef.current) {
         const ox = window.innerWidth <= 820 ? 7 : 10;
         const oy = window.innerWidth <= 820 ? 69 : 100;
-        brushElRef.current.style.transform = `translate3d(${s.x - ox}px, ${s.y - oy}px, 0) rotate(${s.angle}deg)`;
-        brushElRef.current.style.opacity = '0.96';
+        const scale = 1 + s.lift * 0.07;
+        const liftY = -s.lift * 6;
+        const opacity = 0.96 - s.lift * 0.14;
+        brushElRef.current.style.transform = `translate3d(${(s.x - ox).toFixed(2)}px, ${(s.y - oy + liftY).toFixed(2)}px, 0) rotate(${s.angle.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        brushElRef.current.style.opacity = opacity.toFixed(3);
       }
 
       raf = requestAnimationFrame(tick);
@@ -98,7 +145,6 @@ export function BrushPenAndSpine({
           />
         </svg>
 
-        {/* Interactive chapter jump pips */}
         <nav className="spine-pips" aria-label="Quick jump chapters">
           {CHAPTERS.map((ch) => (
             <a

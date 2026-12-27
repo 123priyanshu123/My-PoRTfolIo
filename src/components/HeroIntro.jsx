@@ -8,10 +8,8 @@ import { playBrushWhisper, playStampThud } from '../utils/brushAudio';
 
 /**
  * Opening Japanese/Korean game Main Character Intro cutscene.
- * - Paints the giant black-ink Ensō ring
- * - Writes PRIYANSHU SAHU stroke-by-stroke in the exact SAIGON vector font
- * - Stamps the terracotta Hanko seal (印 / P·SAHU)
- * - Features a 3D perspective-tilt woodblock portrait frame & animated RPG mastery bars
+ * Drives the Ensō ring and PRIYANSHU SAHU strokes imperatively via refs
+ * for buttery 60–120fps calligraphy with zero per-frame React re-renders.
  */
 export function HeroIntro({
   replayToken,
@@ -22,25 +20,42 @@ export function HeroIntro({
 }) {
   const { profile } = PORTFOLIO_DATA;
   const ensoRef = useRef(null);
+  const firstRef = useRef(null);
+  const lastRef = useRef(null);
   const portraitRef = useRef(null);
   const soundEnabledRef = useRef(soundEnabled);
+  const onHeroTipRef = useRef(onHeroTip);
+
   useEffect(() => {
     soundEnabledRef.current = soundEnabled;
   }, [soundEnabled]);
-  const [firstProg, setFirstProg] = useState(0);
-  const [lastProg, setLastProg] = useState(0);
-  const [ensoProg, setEnsoProg] = useState(0);
+
+  useEffect(() => {
+    onHeroTipRef.current = onHeroTip;
+  }, [onHeroTip]);
+
   const [stamped, setStamped] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [slashDone, setSlashDone] = useState(false);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
   useEffect(() => {
+    const ensoEl = ensoRef.current;
+    let ensoLen = 900;
+    if (ensoEl) {
+      try {
+        ensoLen = ensoEl.getTotalLength();
+      } catch {
+        ensoLen = 900;
+      }
+      ensoEl.style.strokeDasharray = `${ensoLen} ${ensoLen}`;
+    }
+
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
-      setEnsoProg(1);
-      setFirstProg(1);
-      setLastProg(1);
+      if (ensoEl) ensoEl.style.strokeDashoffset = '0';
+      firstRef.current?.setProgress(1, false);
+      lastRef.current?.setProgress(1, false);
       setStamped(true);
       setRevealed(true);
       setSlashDone(true);
@@ -49,53 +64,88 @@ export function HeroIntro({
     }
 
     let raf = null;
+    let didSlash = false;
     let didStamp = false;
+    let didReveal = false;
+
     introActiveRef.current = true;
     setStamped(false);
     setRevealed(false);
     setSlashDone(false);
-    setFirstProg(0);
-    setLastProg(0);
-    setEnsoProg(0);
+
+    if (ensoEl) ensoEl.style.strokeDashoffset = `${ensoLen}`;
+    firstRef.current?.setProgress(0, false);
+    lastRef.current?.setProgress(0, false);
 
     const start = performance.now();
 
+    const easeSmooth = (p) =>
+      p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+
+    function finishCleanly() {
+      if (ensoEl) ensoEl.style.strokeDashoffset = '0';
+      firstRef.current?.setProgress(1, false);
+      lastRef.current?.setProgress(1, false);
+      setSlashDone(true);
+      setStamped(true);
+      setRevealed(true);
+      introActiveRef.current = false;
+      onHeroTipRef.current?.(null);
+    }
+
     function tick(now) {
+      // If user scrolls down mid-intro, finish immediately so nothing stays hidden
+      if (window.scrollY > 90) {
+        finishCleanly();
+        return;
+      }
+
       const t = now - start;
-      if (t > 480) setSlashDone(true);
 
-      const ep = Math.max(0, Math.min(1, t / 1000));
-      setEnsoProg(1 - Math.pow(1 - ep, 3));
+      if (!didSlash && t >= 420) {
+        didSlash = true;
+        setSlashDone(true);
+      }
 
-      const fp = Math.max(0, Math.min(1, (t - 220) / 1220));
-      const fe = fp < 0.5 ? 2 * fp * fp : 1 - Math.pow(-2 * fp + 2, 2) / 2;
-      setFirstProg(fe);
-      if (fp > 0 && fp < 1) playBrushWhisper(soundEnabledRef.current, 0.024);
+      // 1. Ensō black-ink ring sweeps smoothly around the portrait axis
+      if (ensoEl) {
+        const ep = Math.max(0, Math.min(1, (t - 120) / 1150));
+        const ee = 1 - Math.pow(1 - ep, 3);
+        ensoEl.style.strokeDashoffset = `${ensoLen * (1 - ee)}`;
+      }
 
-      const lp = Math.max(0, Math.min(1, (t - 1220) / 700));
-      const le = lp < 0.5 ? 2 * lp * lp : 1 - Math.pow(-2 * lp + 2, 2) / 2;
-      setLastProg(le);
-      if (lp > 0 && lp < 1) playBrushWhisper(soundEnabledRef.current, 0.028);
+      // 2. Write PRIYANSHU stroke-by-stroke & capture exact nib coordinate
+      const fp = Math.max(0, Math.min(1, (t - 260) / 1380));
+      const fe = easeSmooth(fp);
+      const tipFirst = firstRef.current?.setProgress(fe, fp > 0 && fp < 1) ?? null;
+      if (fp > 0 && fp < 1) playBrushWhisper(soundEnabledRef.current, 0.022);
 
-      if (!didStamp && t >= 1860) {
+      // 3. Write SAHU stroke-by-stroke seamlessly after PRIYANSHU
+      const lp = Math.max(0, Math.min(1, (t - 1460) / 760));
+      const le = easeSmooth(lp);
+      const tipLast = lastRef.current?.setProgress(le, lp > 0 && lp < 1) ?? null;
+      if (lp > 0 && lp < 1) playBrushWhisper(soundEnabledRef.current, 0.026);
+
+      // Lock bamboo brush nib directly to whichever word is actively writing
+      onHeroTipRef.current?.(tipLast || tipFirst);
+
+      // 4. Stamp the terracotta Hanko seal
+      if (!didStamp && t >= 2160) {
         didStamp = true;
         setStamped(true);
         playStampThud(soundEnabledRef.current);
       }
 
-      if (t >= 1980) setRevealed(true);
+      // 5. Reveal role strip, tagline, CTAs & RPG mastery bars
+      if (!didReveal && t >= 2240) {
+        didReveal = true;
+        setRevealed(true);
+      }
 
-      if (t < 2360) {
+      if (t < 2520) {
         raf = requestAnimationFrame(tick);
       } else {
-        setEnsoProg(1);
-        setFirstProg(1);
-        setLastProg(1);
-        setStamped(true);
-        setRevealed(true);
-        setSlashDone(true);
-        introActiveRef.current = false;
-        onHeroTip(null);
+        finishCleanly();
       }
     }
 
@@ -103,24 +153,16 @@ export function HeroIntro({
     return () => {
       if (raf) cancelAnimationFrame(raf);
       introActiveRef.current = false;
-      onHeroTip(null);
+      onHeroTipRef.current?.(null);
     };
-  }, [replayToken, onHeroTip, introActiveRef]);
-
-  useEffect(() => {
-    const el = ensoRef.current;
-    if (!el) return;
-    const len = el.getTotalLength();
-    el.style.strokeDasharray = `${len} ${len}`;
-    el.style.strokeDashoffset = `${len * (1 - ensoProg)}`;
-  }, [ensoProg]);
+  }, [replayToken, introActiveRef]);
 
   function handlePortraitMove(e) {
     if (!portraitRef.current) return;
     const r = portraitRef.current.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width - 0.5;
     const py = (e.clientY - r.top) / r.height - 0.5;
-    setTilt({ rx: -py * 8, ry: px * 10 });
+    setTilt({ rx: -py * 7, ry: px * 9 });
   }
 
   return (
@@ -130,7 +172,7 @@ export function HeroIntro({
         className="hero-slash-curtain"
         initial={{ scaleY: 1 }}
         animate={{ scaleY: slashDone ? 0 : 1 }}
-        transition={{ duration: 0.65, ease: [0.77, 0, 0.175, 1] }}
+        transition={{ duration: 0.62, ease: [0.77, 0, 0.175, 1] }}
         aria-hidden="true"
       >
         <span className="hero-slash-kanji">墨の伝記</span>
@@ -158,28 +200,24 @@ export function HeroIntro({
         <div className="hero-title-wrap">
           <div className="hero-name-first">
             <SaigonWord
+              ref={firstRef}
               text={profile.firstName}
-              progress={firstProg}
+              progress={0}
               color="#0D0D0E"
               strokeWidth={11.5}
               tracking={9}
-              onTipMove={(tip) => {
-                if (firstProg > 0 && firstProg < 1) onHeroTip(tip);
-              }}
             />
           </div>
 
           <div className="hero-name-row">
             <div className="hero-name-last">
               <SaigonWord
+                ref={lastRef}
                 text={profile.lastName}
-                progress={lastProg}
+                progress={0}
                 color="#0D0D0E"
                 strokeWidth={12}
                 tracking={11}
-                onTipMove={(tip) => {
-                  if (lastProg > 0 && lastProg < 1) onHeroTip(tip);
-                }}
               />
             </div>
 
@@ -231,7 +269,7 @@ export function HeroIntro({
             <span>Enter Armory ({PORTFOLIO_DATA.projects.length})</span>
             <ArrowRight size={14} />
           </a>
-          <button type="button" onClick={onOpenResume} className="btn btn--terracotta">
+          <button type="button" onClick={() => onOpenResume(false)} className="btn btn--terracotta">
             <FileText size={14} />
             <span>Open Resume / CV</span>
           </button>
