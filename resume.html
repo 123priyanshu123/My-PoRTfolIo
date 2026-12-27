@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priyanshu Sahu — Resume / CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&family=Yuji+Syuku&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --terracotta: #A54E46;
+      --charcoal: #28282A;
+      --linen: #F4EDDE;
+      --linen-deep: #EAE0CB;
+      --ink: #0D0D0E;
+      --muted: #4A4845;
+      --font-serif: 'Shippori Mincho', Georgia, serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --font-brush: 'Yuji Syuku', serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 28px 16px 56px;
+      background: var(--charcoal);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      line-height: 1.42;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      max-width: 820px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .toolbar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid var(--ink);
+      background: var(--linen);
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--terracotta);
+    }
+
+    .toolbar-btn--primary {
+      background: var(--terracotta);
+      color: var(--linen);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .toolbar-btn:hover {
+      transform: translate(-1px, -1px);
+    }
+
+    /* A4/Letter Manuscript Resume Sheet */
+    .sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--linen);
+      border: 2.5px solid var(--ink);
+      box-shadow: 10px 10px 0 var(--terracotta);
+      padding: 36px 42px;
+      position: relative;
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding-bottom: 14px;
+      border-bottom: 2.5px solid var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .name-saigon {
+      width: 390px;
+      max-width: 100%;
+    }
+
+    .name-subtitle {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: var(--terracotta);
+      font-weight: 600;
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-family: var(--font-mono);
+      font-size: 9.8px;
+      color: var(--charcoal);
+      margin-top: 8px;
+    }
+
+    .contact-bar a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--terracotta);
+    }
+
+    .hanko {
+      width: 54px;
+      height: 54px;
+      background: var(--terracotta);
+      color: var(--linen);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transform: rotate(-3deg);
+    }
+
+    .hanko span {
+      font-family: var(--font-brush);
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .section {
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--charcoal);
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 3px;
+      margin: 0 0 8px;
+    }
+
+    .section-title .kanji {
+      font-family: var(--font-brush);
+      font-size: 14px;
+      color: var(--terracotta);
+    }
+
+    .entry {
+      margin-bottom: 9px;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .entry-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .entry-stack {
+      font-family: var(--font-mono);
+      font-size: 9.2px;
+      color: var(--terracotta);
+      font-weight: 500;
+    }
+
+    .entry-date {
+      font-family: var(--font-mono);
+      font-size: 9.6px;
+      color: var(--muted);
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .entry-sub {
+      font-family: var(--font-mono);
+      font-size: 9.8px;
+      color: var(--charcoal);
+      margin-bottom: 3px;
+    }
+
+    .entry ul {
+      margin: 3px 0 0;
+      padding-left: 16px;
+      font-size: 11.4px;
+      color: var(--ink);
+    }
+
+    .entry li {
+      margin-bottom: 2.5px;
+    }
+
+    .skill-row {
+      font-size: 11.2px;
+      margin-bottom: 4px;
+    }
+
+    .skill-row strong {
+      font-family: var(--font-mono);
+      font-size: 9.8px;
+      letter-spacing: 0.04em;
+      color: var(--terracotta);
+    }
+
+    .inline-link {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--ink);
+      border-bottom: 1px solid var(--terracotta);
+      text-decoration: none;
+      margin-left: 6px;
+    }
+
+    /* Clean Print Stylesheet (A4 1-page crisp manuscript PDF) */
+    @page {
+      size: A4 portrait;
+      margin: 9mm 11mm;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        background: #ffffff;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .sheet {
+        max-width: none;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        background: #ffffff;
+      }
+      .hanko {
+        box-shadow: none;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .sheet { padding: 22px 18px; }
+      .sheet-header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="index.html" class="toolbar-btn">← Back to Portfolio Scroll</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="toolbar-btn toolbar-btn--primary" onclick="window.print()">⎙ Print / Save as PDF</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header class="sheet-header">
+      <div style="min-width:0;flex:1;">
+        <div id="resume-name" class="name-saigon"
+             data-saigon="PRIYANSHU SAHU"
+             data-saigon-color="#0D0D0E"
+             data-saigon-weight="10.5"
+             data-saigon-tracking="8"
+             data-saigon-ghost="false"
+             data-saigon-filter="">PRIYANSHU SAHU</div>
+        <div class="name-subtitle">Data Scientist · Machine Learning &amp; Edge AI Engineer · B.Tech CSE</div>
+        <div class="contact-bar">
+          <span>+91-9871506835</span>
+          <a href="mailto:priyanshusahu23122005@gmail.com">priyanshusahu23122005@gmail.com</a>
+          <a href="https://www.linkedin.com/in/priyanshusahu-datascientist/" target="_blank" rel="noopener">linkedin.com/in/priyanshusahu-datascientist</a>
+          <a href="https://github.com/123priyanshu123" target="_blank" rel="noopener">github.com/123priyanshu123</a>
+          <span>Noida, Uttar Pradesh</span>
+        </div>
+      </div>
+      <div class="hanko" aria-hidden="true"><span>印</span></div>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title"><span>Education</span><span class="kanji">学歴</span></h2>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">ABES Engineering College</span>
+          <span class="entry-date">2024 – 2028 · Noida, India</span>
+        </div>
+        <div class="entry-sub">Bachelor of Technology in Computer Science and Engineering (CGPA: 7.7)</div>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Vanasthali Public School</span>
+          <span class="entry-date">2023 · Noida, India</span>
+        </div>
+        <div class="entry-sub">CBSE Senior Secondary (Class 12th) — 89%</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title"><span>Experience</span><span class="kanji">経歴</span></h2>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Data Science Intern <span class="entry-stack">| Thiranex</span></span>
+          <span class="entry-date">Jun 2026 · Remote / India</span>
+        </div>
+        <ul>
+          <li>Performed data preprocessing, exploratory data analysis (EDA), and statistical modeling on operational datasets using Python, Pandas, and SQL to uncover performance patterns and actionable insights.</li>
+          <li>Developed and deployed data-driven analytical pipelines and backend services on Google Cloud Platform (GCP), streamlining reporting workflows and data validation accuracy.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Freelance AI Trainer &amp; Data Annotator <span class="entry-stack">| CrowdGen (Appen) / Maven &amp; Origami</span></span>
+          <span class="entry-date">Jan 2025 – Present · Remote</span>
+        </div>
+        <ul>
+          <li>Executed high-accuracy data annotation and evaluation workflows across image, video, audio, and text modalities for projects including Project Origami, Project Uolo, Project Redwood, and Churchill IAM.</li>
+          <li>Performed image captioning, utterance collection, video Mean Opinion Score (MOS) quality rating, product URL verification, and short-form video evaluation, adhering strictly to project rubrics and edge-case guidelines.</li>
+          <li>Maintained consistent ground-truth quality and RLHF evaluation standards by auditing edge cases and delivering structured, guideline-compliant datasets to improve model performance.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title"><span>Technical Projects</span><span class="kanji">作品</span></h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">IndustrialSense — Predictive Analytics &amp; Digital Twin Platform <span class="entry-stack">| Edge AI, SCADA, React, TS</span></span>
+          <span class="entry-date">Ongoing · <a class="inline-link" href="https://industrial-sense.vercel.app" target="_blank">Live</a> <a class="inline-link" href="https://github.com/123priyanshu123/INDUSTRIAL-SENSE" target="_blank">GitHub</a></span>
+        </div>
+        <ul>
+          <li>Engineered an industrial SCADA analytics platform integrating multi-modal sensor telemetry (Acoustic, Thermal, Pressure) with edge AI predictive diagnostics, anomaly detection, and physics-driven 2D digital twin simulations (Codesprint 2026 Finalist).</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">OptiPulse AI — Personal Health Monitoring &amp; Biometric Analytics <span class="entry-stack">| Python, OpenCV, MediaPipe, ONNX, FastAPI</span></span>
+          <span class="entry-date">Ongoing</span>
+        </div>
+        <ul>
+          <li>Architected an end-to-end biometric data pipeline utilizing rPPG to extract and analyze non-invasive physiological time-series signals in real time from webcam streams, applying DSP and PhysNet/ONNX Runtime inference for heart rate and SpO2 estimation backed by PostgreSQL, FastAPI, and WebSockets.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Real-Time AI Audio Transcriber &amp; Tri-Mode Desktop Agent <span class="entry-stack">| Python, Gemini 2.5 Flash, Deepgram, WASAPI</span></span>
+          <span class="entry-date">Nov 2026 · <a class="inline-link" href="https://github.com/123priyanshu123/verbose-funicular" target="_blank">GitHub</a></span>
+        </div>
+        <ul>
+          <li>Engineered a Python desktop agent using Windows WASAPI loopback streams and RMS VAD to capture clean internal system audio, integrating multi-provider STT &amp; speaker diarization (Deepgram Nova-2, Gemini 2.5 Flash, Groq/OpenAI Whisper) with global OS hotkeys, keystroke injection, and PDF export.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">AI Summer School Projects <span class="entry-stack">| Python, PyTorch, Scikit-learn, YOLOv8, OpenCV</span></span>
+          <span class="entry-date">Jul 2026 · <a class="inline-link" href="https://github.com/123priyanshu123/AI-Summer-School-Projects" target="_blank">GitHub</a></span>
+        </div>
+        <ul>
+          <li>Engineered 12+ Machine Learning and Computer Vision models across 20+ real-world datasets (medical AI, infrared-visible fusion, EEG transformers, model distillation), ranked Top 5% at DTU.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Financial Performance &amp; Revenue Data Analysis (Apex Retail Corp.) <span class="entry-stack">| SQL, Python, Pandas, NumPy, Seaborn</span></span>
+          <span class="entry-date">Case Study</span>
+        </div>
+        <ul>
+          <li>Analyzed one year of financial records, transactional ledgers, and quarterly expenses using SQL (CTEs, window functions, joins) and Python EDA to uncover revenue trends, cost anomalies, and margin drivers.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Crop Disease Detection AI <span class="entry-stack">| PyTorch, CUDA, Streamlit</span></span>
+          <span class="entry-date">Oct 2026 · <a class="inline-link" href="https://github.com/123priyanshu123/Crop-Disease-Detection-Dataset" target="_blank">GitHub</a></span>
+        </div>
+        <ul>
+          <li>GPU-accelerated foliar disease diagnosis across 29 discrete classes on PlantVillage (67k images) with treatment advisory dashboard and IEEE Std 830-1998 specification.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">AI Enhanced Quiz App <span class="entry-stack">| FastAPI, Gemini API</span></span>
+          <span class="entry-date">Sep 2025 · <a class="inline-link" href="https://quizappauthento.netlify.app/" target="_blank">Live</a></span>
+        </div>
+        <ul>
+          <li>Deployed FastAPI + Google Gemini web app generating dynamic quizzes and automated performance analytics; also built <strong>AI Interview Bot</strong> (OpenAI API, &lt;1.5s latency) &amp; <strong>Sales Data Dashboard</strong> (<a class="inline-link" href="https://github.com/123priyanshu123/Sales-Data-Dashboard" target="_blank" style="margin-left:0;">GitHub</a>).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title"><span>Technical Skills</span><span class="kanji">技術</span></h2>
+      <div class="skill-row"><strong>Data Science &amp; Analytics:</strong> EDA, Statistical Analysis, Hypothesis Testing, Predictive Modeling, Time Series Forecasting, Feature Engineering, Data Preprocessing, Data Validation, Data Visualization, ETL Pipelines, Anomaly Detection, Signal Processing (DSP)</div>
+      <div class="skill-row"><strong>Machine Learning &amp; AI:</strong> Machine Learning, Deep Learning, Computer Vision, Transfer Learning, Edge AI, Digital Twins, Multi-Modal Sensor Telemetry, LLM Evaluation, Prompt Engineering, RLHF, RAG, Agentic AI</div>
+      <div class="skill-row"><strong>Languages, Libraries &amp; DBs:</strong> Python, SQL, C++, C, Java, Pandas, NumPy, Scikit-learn, PyTorch, TensorFlow, Matplotlib, Seaborn, OpenCV, MediaPipe, YOLOv8, MySQL, PostgreSQL, SQLite, FastAPI, Flask, Next.js, TypeScript, ONNX Runtime</div>
+      <div class="skill-row"><strong>Developer &amp; Cloud Tools:</strong> Jupyter Notebook, Google Colab, Kaggle, Google Cloud Platform (GCP), Git, GitHub, Linux, VS Code</div>
+    </section>
+
+    <section class="section" style="margin-bottom:0;">
+      <h2 class="section-title"><span>Achievements &amp; Certifications</span><span class="kanji">栄誉</span></h2>
+      <div class="entry" style="margin-bottom:0;">
+        <ul>
+          <li><strong>Hackathon Finalist:</strong> Finalist in the Codesprint 2026 Hackathon hosted by UPES College, Dehradun.</li>
+          <li><strong>DTU Deep Learning Rank:</strong> Ranked among the Top 5% in DTU’s Deep Dive into Deep Learning Summer School (2026).</li>
+          <li><strong>Research Shortlist:</strong> Secured AI/ML internship shortlist at IIT Ropar Vichaarnaashala Lab out of 200+ candidates.</li>
+          <li><strong>Certifications:</strong> Deep Dive into Deep Learning (DTU, Jun 2026); Prompt Engineering (Simplilearn, Oct 2026); Prompt Design in Vertex AI (Google Cloud Skills Boost, Oct 2025); IBM Data Science (IBM, Sep 2025); Python Certification (HackerRank, Mar 2025).</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="saigon-font.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.SaigonFont) window.SaigonFont.hydrateSaigonElements(document);
+      if (new URLSearchParams(window.location.search).get('print') === '1') {
+        setTimeout(() => window.print(), 350);
+      }
+    });
+  </script>
+</body>
+</html>
